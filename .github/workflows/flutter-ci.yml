@@ -320,7 +320,8 @@ jobs:
 
   deploy-web:
     # Run web deployment after the build matrix finishes, even if a non-web platform fails.
-    if: always() && github.event_name != 'pull_request' && needs.test.result == 'success'
+    # Enable repository Pages first, then set the ENABLE_GITHUB_PAGES variable to true.
+    if: vars.ENABLE_GITHUB_PAGES == 'true' && github.event_name != 'pull_request' && needs.test.result == 'success'
     needs: [test, build]
     runs-on: ubuntu-latest
     permissions:
